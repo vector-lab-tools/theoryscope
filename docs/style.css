@@ -1,15 +1,16 @@
-/* Theoryscope: Vector Lab family style (cream paper, serif). Petrol-blue accent. Light default; dark via prefers-color-scheme or html[data-theme="dark"]. */
+/* Theoryscope: Vector Lab family style (white ground, serif). Petrol-blue accent. Light default; dark via prefers-color-scheme or html[data-theme="dark"]. */
 :root {
-  --bg: #f6f2e9;
-  --surface: #fffdf8;
-  --surface-alt: #efe7d8;
-  --ink: #141518;
-  --muted: #5b5d66;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f5f6f8;
+  --ink: #181818;
+  --muted: #5a5d68;
   --accent: #2a4a7f;
   --accent-hover: #1e3a66;
   --accent-text: #27446f;
   --on-accent: #fff;
-  --rule: #e2d9c8;
+  --rule: #e2e4ea;
+  --pre-ink: #f5f6f8;
   --ok: #2f6b4f;
   --shadow: 0 1px 2px rgba(20,21,24,.04), 0 8px 28px rgba(20,21,24,.06);
   --serif: "Source Serif 4", Georgia, "Iowan Old Style", serif;
@@ -20,7 +21,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d0b12; --surface: #171320; --surface-alt: #201a2c;
-    --ink: #f3f1e8; --muted: #a39aa8; --accent: #8fb0dc; --accent-hover: #a9c3e4;
+    --ink: #f3f1e8; --pre-ink: #f3f1e8; --muted: #a39aa8; --accent: #8fb0dc; --accent-hover: #a9c3e4;
     --accent-text: #9fbee0; --on-accent: #0d0b12; --rule: #2c2436;
     --ok: #7fc9a3; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
     color-scheme: dark;
@@ -28,14 +29,14 @@
 }
 :root[data-theme="dark"] {
   --bg: #0d0b12; --surface: #171320; --surface-alt: #201a2c;
-  --ink: #f3f1e8; --muted: #a39aa8; --accent: #8fb0dc; --accent-hover: #a9c3e4;
+  --ink: #f3f1e8; --pre-ink: #f3f1e8; --muted: #a39aa8; --accent: #8fb0dc; --accent-hover: #a9c3e4;
   --accent-text: #9fbee0; --on-accent: #0d0b12; --rule: #2c2436;
   --ok: #7fc9a3; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); line-height: 1.6; font-size: 18px; -webkit-font-smoothing: antialiased; }
 .wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding-inline: 24px; }
 a { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -66,6 +67,7 @@ header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in sr
 :root[data-theme="dark"] .icon-moon { display: none; } :root[data-theme="dark"] .icon-sun { display: block; }
 @media (max-width: 640px) { .hide-sm { display: none; } }
 @media (max-width: 720px) {
+  html { scroll-padding-top: 160px; }
   .site .wrap { flex-wrap: wrap; row-gap: 8px; }
   .site-nav { flex-wrap: wrap; gap: 6px 16px; }
   .site-nav a { font-size: 14px; }
@@ -125,7 +127,7 @@ figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); mar
 .note strong { color: var(--accent-text); }
 .note p { margin: 0; }
 .note p + p { margin-top: .6em; }
-pre { background: var(--ink); color: #f3f1e8; border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; margin: 14px 0; }
+pre { background: var(--ink); color: var(--pre-ink); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; margin: 14px 0; }
 :root[data-theme="dark"] pre, :root:not([data-theme="light"]) pre { background: #060509; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) pre { background: #1b1720; } }
 kbd { font-family: var(--mono); font-size: .85em; background: var(--surface-alt); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
