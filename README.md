@@ -141,7 +141,7 @@ Bootstraps over the corpus: at each iteration (default 20), a random fraction of
 Re-runs the eigendecomposition on a machine-translated version of the corpus. Eigendirections that survive translation arguably track concepts. Directions that do not arguably track language-specific framings. The translation is not neutral, and the delta is what matters.
 
 ### Corpus-vs-Model Probe
-The reflexive operation. Compares the eigendirections of a theoretical corpus against the eigendirections of an open-weight model trained on (or plausibly exposed to) that corpus. Alignment works on the documents rather than the axes: each corpus is projected onto both sets of principal components, and components are matched one-to-one by the absolute correlation of the per-document scores, which works even though the embedding model and the generative model produce vectors of different dimensions. The output distinguishes agreement (axes the model preserved), disagreement (axes the corpus has and the model does not), and delta directions (axes the model added from its broader training). 
+The reflexive operation. Compares the eigendirections of a theoretical corpus against the eigendirections of an open-weight model trained on (or plausibly exposed to) that corpus. Each document is embedded by both models, principal components are computed separately for each, and components are matched one-to-one by the absolute correlation of the per-document scores, so the two models can have different dimensions. The output distinguishes agreement (axes the model preserved), disagreement (axes the corpus has and the model does not), and delta directions (axes the model added from its broader training). 
 
 ## Annotations and Atlas
 
@@ -169,7 +169,7 @@ A curated set of pre-run analyses on named corpora. Each Atlas entry bundles a c
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) 18+
+- [Node.js](https://nodejs.org/) 20.9+
 - Python 3.11+ (for the FastAPI backend and sentence-transformers)
 - npm
 
@@ -206,7 +206,7 @@ Start the frontend in a separate terminal:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Click **Load Phase 0 Corpus** to embed the 20-document philosophy-of-technology corpus and render the Corpus Map. The deep-dive panel at the bottom of the Corpus Map shows the full provenance record.
+Open [http://localhost:3000](http://localhost:3000). Click **Load corpus** (Phase 0 is selected by default) to embed the 20-document philosophy-of-technology corpus and render the Corpus Map. The deep-dive panel at the bottom of the Corpus Map shows the full provenance record.
 
 ### Choosing models
 
@@ -215,7 +215,7 @@ Three probes ask you to pick a model. All are open-weight, download once from Hu
 | Probe | Start with | Then |
 |---|---|---|
 | Embedding Dependence | **MPNet base v2** (768d, ~420 MB): a different architecture from the MiniLM baseline, so agreement is the stronger evidence | **BGE small en 1.5** (384d, ~130 MB): same dimension as MiniLM, different training data |
-| Corpus-vs-Model | **SmolLM2 135M** (~300 MB, 8 GB RAM): fastest, checks the run works | **GPT-2 124M** for a documented 2019 training set; **SmolLM2 360M** to test scale; **Qwen3 0.6B** (~1.2 GB, 16 GB RAM) for a 2025 model |
+| Corpus-vs-Model | **SmolLM2 135M** (~300 MB): fastest, checks the run works | **GPT-2 124M** for a documented 2019 training set; **SmolLM2 360M** to test scale; **Qwen3 0.6B** (~1.5 GB) for a 2025 model |
 | Translated Corpus | **French** or **German** for corpora with French or German theory in the canon | **Chinese** as the hardest test, furthest from English in script and grammar |
 
 ## Architecture
@@ -343,10 +343,10 @@ The full licence text is in [LICENSE](LICENSE).
 
 [![DOI](https://zenodo.org/badge/1212967179.svg)](https://zenodo.org/badge/latestdoi/1212967179)
 
-Each release of Theoryscope is archived on Zenodo. The concept DOI below always resolves to the most recent version; the badge above tracks the latest release.
+Releases from v0.8.2 onwards are archived on Zenodo. The concept DOI below always resolves to the most recent version; the badge above tracks the latest release.
 
 - **Concept DOI (all versions):** [10.5281/zenodo.23715027](https://doi.org/10.5281/zenodo.23715027)
-- **This version (v0.8.2):** [10.5281/zenodo.23715030](https://doi.org/10.5281/zenodo.23715030)
+- **This version (v0.8.4):** [10.5281/zenodo.24161459](https://doi.org/10.5281/zenodo.24161459)
 
 Suggested citation:
 

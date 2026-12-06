@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Operations — Theoryscope</title>
-<meta name="description" content="A guide to the three operational modes of Theoryscope — Inspect, Flow, Critique — with a worked example in each, plus the reflexive Corpus-vs-Model Probe.">
+<meta name="description" content="A guide to the three operational modes of Theoryscope (Inspect, Flow and Critique) with a worked example in each, plus the reflexive Corpus-vs-Model Probe.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141518'/%3E%3Ccircle cx='10' cy='22' r='2.3' fill='%238fb0dc'/%3E%3Ccircle cx='17' cy='17' r='2.3' fill='%235a89b8'/%3E%3Ccircle cx='23' cy='10' r='2.3' fill='%232a4a7f'/%3E%3Cpath d='M8 24 L25 7' stroke='%23e2d9c8' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,96 +39,88 @@
 
   <div class="pagehead">
     <div class="wrap">
-      <p class="eyebrow">Operations</p>
-      <h1>Three modes, seventeen operations.</h1>
-      <p class="lede">Theoryscope is organised as three tab groups. Inspect reads the field at rest. Flow coarse-grains it and watches what persists. Critique asks whether the finding survives a different embedding, a one-document perturbation, a bootstrap, a translation. This page walks a worked example in each.</p>
+      <h1>Operations</h1>
+      <p class="lede">Theoryscope groups its operations in three rows of tabs. Inspect reads the field at rest. Flow coarse-grains it and watches what persists. Critique asks whether the finding survives a different embedding, a one-document perturbation, a bootstrap, a translation. This page walks a worked example in each.</p>
     </div>
   </div>
 
   <section id="inspect">
     <div class="wrap">
-      <p class="num">01 · Inspect</p>
-      <h2>What does the field look like?</h2>
+      <h2>Inspect: what does the field look like?</h2>
 
       <div class="mode">
         <div class="mode-copy">
           <span class="tag">Worked example · Corpus Map and Eigendirections</span>
           <h3>Load a corpus. Rotate it. Read the axes.</h3>
-          <p>Load the Phase 0 corpus or a Zotero collection. The Corpus Map renders every document as a point in a 3D PCA projection, coloured by year, labelled by author. Rotate by dragging. Each principal component below the map is annotated with the documents that load most positively and most negatively on it. Those paired lists are the axis.</p>
-          <p>Open the Debated vs Computed panel. Enter an opposition the field is said to be structured by (<em>autonomous technology</em> vs <em>socially constructed technology</em>). Theoryscope embeds both poles, builds a direction vector, and reports which computed PC is most aligned with it. The gap between the debated axis and the computed one is diagnostic.</p>
+          <p>Load the Phase 0 corpus or a Zotero collection. The Corpus Map renders every document as a point in a 3D PCA projection, coloured by year, labelled by author. Rotate by dragging. Then open Eigendirections and click <b>Compute</b>. Each principal component is annotated with the documents that load most positively and most negatively on it. Those paired lists are the axis.</p>
+          <p>Open Debated vs Computed. Enter an opposition the field is said to be structured by (<em>autonomous</em> vs <em>socially constructed</em> technology is one of the three supplied) with a sentence or two for each pole. Theoryscope embeds both poles, builds a direction vector, and reports which computed PC is most aligned with it. The gap between the debated axis and the computed one is diagnostic.</p>
         </div>
         <figure>
           <div class="placeholder">Inspect · Corpus Map with Eigendirections panel open.</div>
-          <figcaption>Phase 0 corpus, PCA 3-D, authors as colour.</figcaption>
         </figure>
       </div>
 
       <div class="note">
-        <p><strong>Reading the result.</strong> A debated opposition that lands cleanly on PC1 is a field whose self-description matches its geometry. A debated opposition that scatters across PC3, PC5 and PC7 is a field whose critical self-image and whose positional structure diverge. The second case is more common and more analytically useful.</p>
+        <p><strong>Reading the result.</strong> A debated opposition that lands cleanly on PC1 is a field whose self-description matches its geometry. A debated opposition that scatters across PC3, PC5 and PC7 is a field whose critical self-image and whose positional structure diverge.</p>
       </div>
 
-      <p class="prose" style="margin-top:18px">The Inspect tab also carries the Concept Locator (where does a given concept sit, and along which axis does it vary?) and the Author Constellation (how do authors differ, where do they concentrate?). Each operation has an Export button; the download carries the full provenance record alongside the result.</p>
+      <p class="prose" style="margin-top:18px">Inspect also has the Concept Locator (where does a given concept sit, and along which axis does it vary?) and the Author Constellation (how do authors differ, where do they concentrate?). Each operation has an Export button; the download carries the full provenance record alongside the result.</p>
     </div>
   </section>
 
   <section id="flow">
     <div class="wrap">
-      <p class="num">02 · Flow</p>
-      <h2>What survives abstraction?</h2>
+      <h2>Flow: what survives abstraction?</h2>
 
       <div class="mode flip">
         <div class="mode-copy">
           <span class="tag">Worked example · Coarse-graining to fixed points</span>
           <h3>Animate the trajectory. Read the basins.</h3>
-          <p>Open the Flow tab. The Coarse-Graining Trajectory shows a log-spaced schedule from the full corpus down to two clusters. Click Play to animate how documents move as the aggregative operator (progressive k-means) runs through each step. Pause on any step to inspect the intermediate state. The operator is visible at every step with its parameters on screen.</p>
+          <p>Open Coarse-Graining Trajectory and click <b>Compute flow</b>. It shows a log-spaced schedule from the full corpus down to two clusters. Click Play to animate how documents move as the aggregative operator (progressive k-means) runs through each step. Pause on any step to inspect the intermediate state. The operator is visible at every step with its parameters on screen.</p>
           <p>The Fixed Point Finder reports the terminal basins. Each basin shows its population, an exemplar document (the member closest to the centroid), and a full member list. The Universality Class Finder ranks classes by ascending surface mean cosine, so classes whose members were surface-different but converged on the same basin surface at the top of the list.</p>
         </div>
         <figure>
           <div class="placeholder">Flow · Coarse-graining trajectory animated at step 4.</div>
-          <figcaption>Progressive k-means schedule, step 4 of 7.</figcaption>
         </figure>
       </div>
 
       <div class="note">
-        <p><strong>Reading the result.</strong> A fixed point whose members are all from the same decade is a historical artefact. A fixed point whose members span the full time range and whose surface vocabulary differs is a candidate for a structural operator in the field.</p>
+        <p><strong>Reading the result.</strong> A fixed point whose members all come from the same decade may reflect period more than concept. A fixed point whose members span the full time range and whose surface vocabulary differs is a candidate for a structural operator in the field.</p>
       </div>
 
-      <p class="prose" style="margin-top:18px">The Flow tab also carries the Relevant / Irrelevant Operator Spectrum (which concepts persist across coarse-graining and which wash out) and the Temporal RG Flow (how the principal axes shift across decades), a different question from semantic abstraction.</p>
+      <p class="prose" style="margin-top:18px">Flow also has the Relevant / Irrelevant Operator Spectrum (which concepts persist across coarse-graining and which wash out) and the Temporal RG Flow (coarse-graining by progressively wider year windows, to ask whether the field's variation is historical or conceptual).</p>
     </div>
   </section>
 
   <section id="critique">
     <div class="wrap">
-      <p class="num">03 · Critique</p>
-      <h2>Would this result survive a different embedding?</h2>
+      <h2>Critique: would this result survive a different embedding?</h2>
 
       <div class="mode">
         <div class="mode-copy">
           <span class="tag">Worked example · Three probes on one claim</span>
           <h3>Re-embed. Perturb. Bootstrap.</h3>
-          <p>Open the Critique tab. In the Embedding Dependence Probe, pick a second embedding model from the shortlist (MPNet, BGE). Theoryscope re-embeds the whole corpus under the second model and aligns the two bases via per-document projections. Per-component agreement and an overall stability score sit at the top of the panel.</p>
-          <p>In the Perturbation Test, append one out-of-field document (three curated probes ship with the tool). The eigenbasis is recomputed and per-component rotation is reported in descending order. In the Forgetting Curve, click Run: twenty iterations, each dropping twenty per cent of the corpus at random, each recomputing the eigenbasis, each aligning to the baseline. Mean, standard deviation and interquartile range are reported per component.</p>
+          <p>In the Embedding Dependence Probe, pick a second embedding model from the shortlist (MPNet, BGE). Theoryscope re-embeds the whole corpus under the second model and aligns the two bases via per-document projections. Per-component agreement and an overall stability score sit at the top of the panel.</p>
+          <p>In the Perturbation Test, append one out-of-field document (three curated probes ship with the tool). The eigenbasis is recomputed and per-component rotation is reported in descending order. In the Forgetting Curve, click Run: by default twenty iterations, each dropping twenty per cent of the corpus at random, recomputing the eigenbasis and aligning it to the baseline. Mean, standard deviation, minimum and interquartile range are reported per component.</p>
         </div>
         <figure>
           <div class="placeholder">Critique · Embedding Dependence Probe after a run.</div>
-          <figcaption>Per-component agreement; signed cosine shows sign flips.</figcaption>
         </figure>
       </div>
 
       <div class="note">
-        <p><strong>Reading the result.</strong> A finding that holds under re-embedding, under a one-document perturbation, and across twenty bootstrap resamples is a result you can cite. A finding that moves under any of those three is a finding about the measurement apparatus, not about the field.</p>
+        <p><strong>Reading the result.</strong> A finding that holds under re-embedding, under a one-document perturbation, and across twenty bootstrap resamples has passed three separate checks. A finding that moves under one of them depends on the embedding model or on the particular documents in the corpus.</p>
       </div>
 
-      <p class="prose" style="margin-top:18px">The Critique tab also carries the Symmetry Breaking Map, the Phase Diagram, and the Translated Corpus Probe. The methodological keystone is that every Theoryscope finding is a finding about the corpus-as-measured-by-a-particular-embedding-model; the Critique operations are how you check whether it survives.</p>
+      <p class="prose" style="margin-top:18px">Critique also has the Symmetry Breaking Map, the Phase Diagram, and the Translated Corpus Probe.</p>
     </div>
   </section>
 
   <section id="reflexive">
     <div class="wrap">
-      <p class="num">04 · Reflexive</p>
-      <h2>The Corpus-vs-Model Probe.</h2>
-      <p class="prose">Theoryscope asking a question about itself. The probe compares the eigendirections of a theoretical corpus against the eigendirections of an open-weight <em>generative</em> model (SmolLM2, GPT-2 or Qwen3) trained on something plausibly like that corpus. Alignment works on the documents rather than the axes: each corpus is projected onto both sets of principal components, and components are matched one-to-one by the absolute correlation of the per-document scores, which works even though the embedding model and the generative model produce vectors of different dimensions. The output separates <b>agreement</b> (axes the model preserved), <b>disagreement</b> (axes the corpus has that the model does not), and <b>delta directions</b> (axes the model added from its broader training).</p>
-      <p class="prose">The first run downloads the generative model: SmolLM2 135M at around 300 MB, GPT-2 124M at around 550 MB, SmolLM2 360M at around 750 MB, or Qwen3 0.6B at around 1.2 GB. Every subsequent run is offline and cached.</p>
+      <h2>The Corpus-vs-Model Probe</h2>
+      <p class="prose">Theoryscope asking a question about itself. The probe compares the eigendirections of a theoretical corpus against the eigendirections of an open-weight <em>generative</em> model (SmolLM2, GPT-2 or Qwen3) trained on something plausibly like that corpus. Each document is embedded by both models, and principal components are computed separately for each. Components are then matched one-to-one by the absolute correlation of the per-document scores, so the two models can have different dimensions. A match counts as <b>agreement</b> at 0.6 or above, <b>partial</b> from 0.3, and <b>disagreement</b> below that. Components of the generative model with no match, or only a weak one, are listed as <b>delta directions</b>.</p>
+      <p class="prose">The first run downloads the generative model: SmolLM2 135M at around 300 MB, GPT-2 124M at around 550 MB, SmolLM2 360M at around 750 MB, or Qwen3 0.6B at around 1.5 GB. Results are cached for each corpus and model. The probe accepts up to 2,000 documents.</p>
       <figure style="margin-top:16px">
         <div class="placeholder">Reflexive · Corpus-vs-Model Probe panel.</div>
       </figure>
@@ -137,9 +129,8 @@
 
   <section id="models">
     <div class="wrap">
-      <p class="num">05 · Choosing models</p>
-      <h2>Which model to pick.</h2>
-      <p class="lead-in">Three probes ask you to choose a model. The pickers in the app mark the recommended choice. All models are open-weight, download once from Hugging Face, and need no token.</p>
+      <h2>Choosing models</h2>
+      <p class="lead-in">Three probes ask you to choose a model. The pickers in the app mark the recommended choice. All models are open-weight, download from Hugging Face on first use, and need no token.</p>
 
       <h3>Embedding Dependence Probe</h3>
       <table class="spec">
@@ -149,10 +140,10 @@
 
       <h3>Corpus-vs-Model Probe</h3>
       <table class="spec">
-        <tr><th>SmolLM2 135M · start here</th><td>The fastest run. Use it to check the probe works on your corpus and to get a first reading. Fits on an 8 GB machine. Around 300 MB.</td></tr>
-        <tr><th>GPT-2 124M</th><td>Released in 2019, with a training set (WebText) described in its paper, so you can say what the model could have read. Fits on 8 GB. Around 550 MB.</td></tr>
-        <tr><th>SmolLM2 360M</th><td>The same family as SmolLM2 135M at a larger size. Run it after 135M to see whether a result depends on scale. Needs 16 GB. Around 750 MB.</td></tr>
-        <tr><th>Qwen3 0.6B</th><td>Released in 2025, the closest of the four to the language models in current use. Needs 16 GB. Around 1.2 GB.</td></tr>
+        <tr><th>SmolLM2 135M · start here</th><td>The fastest run. Use it to check the probe works on your corpus and to get a first reading. Around 300 MB.</td></tr>
+        <tr><th>GPT-2 124M</th><td>Released in 2019, with a training set (WebText) described in its paper, so you can say what the model could have read. Around 550 MB.</td></tr>
+        <tr><th>SmolLM2 360M</th><td>The same family as SmolLM2 135M at a larger size. Run it after 135M to see whether a result depends on scale. Around 750 MB.</td></tr>
+        <tr><th>Qwen3 0.6B</th><td>Released in 2025, the closest of the four to the language models in current use. The largest download, around 1.5 GB.</td></tr>
       </table>
 
       <h3>Translated Corpus Probe</h3>
@@ -166,9 +157,8 @@
 
   <section id="exports">
     <div class="wrap">
-      <p class="num">06 · Exports and provenance</p>
-      <h2>What makes a result citable.</h2>
-      <p class="prose">Every live operation has an Export button in its deep-dive panel. The exported JSON carries the provenance record in full: corpus source, document IDs, embedding model and dimension, chunking spec, operator and its parameters, ingestion timestamp, SHA-256 corpus hash. That record is what makes a Theoryscope result something that can travel into a paper. Without it the geometry is suggestive, not defensible.</p>
+      <h2>Exports and provenance</h2>
+      <p class="prose">Every live operation has an <b>Export JSON</b> button beside its title, available once the operation has run. The exported JSON carries the provenance record in full: corpus source, document IDs, embedding model and dimension, chunking spec, operator and its parameters, timestamp and SHA-256 corpus hash. The hash covers the document IDs and the chunking settings, not the text of the documents.</p>
       <figure style="margin-top:16px">
         <div class="placeholder">A provenance record viewed in a text editor.</div>
       </figure>
@@ -185,11 +175,11 @@
 
 <footer class="site">
   <div class="wrap">
-    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline"><span class="vl-mark" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="6.03,14.50 93.97,14.50 86.03,21.50 13.97,21.50" fill="var(--vl-c1)"/><polygon points="93.97,14.50 50.00,93.17 48.05,82.32 83.99,18.01" fill="var(--vl-c2)"/><polygon points="50.00,93.17 6.03,14.50 16.01,18.01 51.95,82.32" fill="var(--vl-c3)"/></svg></span>Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
+    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline">Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
     <nav style="display:flex; gap:22px; flex-wrap:wrap">
       <a href="index.html">Overview</a>
       <a href="https://github.com/vector-lab-tools/theoryscope">GitHub</a>
-      <a href="https://vector-lab-tools.github.io"><span class="vl-mark" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="6.03,14.50 93.97,14.50 86.03,21.50 13.97,21.50" fill="var(--vl-c1)"/><polygon points="93.97,14.50 50.00,93.17 48.05,82.32 83.99,18.01" fill="var(--vl-c2)"/><polygon points="50.00,93.17 6.03,14.50 16.01,18.01 51.95,82.32" fill="var(--vl-c3)"/></svg></span>Vector Lab</a>
+      <a href="https://vector-lab-tools.github.io">Vector Lab</a>
     </nav>
     <p class="foot-note foot-fund">Built at Copenhagen Business School, Denmark, during an Otto M&oslash;nsted Visiting Professorship in 2026. The support of the Otto M&oslash;nsted Fond (grant 25-12-1849) is gratefully acknowledged.</p>
   </div>

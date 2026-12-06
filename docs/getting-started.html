@@ -39,20 +39,18 @@
 
   <div class="pagehead">
     <div class="wrap">
-      <p class="eyebrow">Setup</p>
-      <h1>Install and run.</h1>
+      <h1>Setup</h1>
       <p class="lede">Theoryscope is a two-process application: a FastAPI backend that owns the embedding model and the corpus cache, and a Next.js frontend that owns the visualisation. Both run locally.</p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
-      <p class="num">01 · Prerequisites</p>
-      <h2>What you need before you begin.</h2>
+      <h2>Prerequisites</h2>
       <table class="spec">
-        <tr><th>Node.js</th><td>Version 18 or newer. <a href="https://nodejs.org/">nodejs.org</a>, or <span class="mono">nvm install 20</span>.</td></tr>
-        <tr><th>Python</th><td>Version 3.11 or newer. The backend uses features introduced in 3.11.</td></tr>
-        <tr><th>Disk space</th><td>Around 2 GB free, for the Python virtual environment and the first embedding model download.</td></tr>
+        <tr><th>Node.js</th><td>Version 20.9 or newer. <a href="https://nodejs.org/">nodejs.org</a>, or <span class="mono">nvm install 20</span>.</td></tr>
+        <tr><th>Python</th><td>Version 3.11 or newer.</td></tr>
+        <tr><th>Disk space</th><td>About 900 MB for the Node packages, plus the Python environment (which includes PyTorch) and the models you use. Model sizes are listed under <a href="operations.html#models">Choosing models</a>.</td></tr>
         <tr><th>Zotero account</th><td>Only for analysing your own corpus; the Phase 0 demo does not need one. See the <a href="zotero-api-key.html">Zotero API key walkthrough</a>.</td></tr>
       </table>
     </div>
@@ -60,8 +58,7 @@
 
   <section>
     <div class="wrap">
-      <p class="num">02 · Install</p>
-      <h2>Clone and bootstrap.</h2>
+      <h2>Install</h2>
 
       <ol class="steps">
         <li>
@@ -73,14 +70,14 @@ cd theoryscope</pre>
         <li>
           <h3>Install the frontend</h3>
 <pre>npm install</pre>
-          <p>Pulls Next.js, React, Three.js, Plotly, and the rest. One or two minutes.</p>
+          <p>Installs Next.js, React, Three.js, Plotly and the other frontend packages.</p>
         </li>
 
         <li>
           <h3>Set up the Python backend</h3>
 <pre>cd backend
 ./setup.sh</pre>
-          <p><span class="mono">setup.sh</span> creates a local <span class="mono">.venv</span> and installs FastAPI, uvicorn, sentence-transformers, scikit-learn, umap-learn, and pyzotero. The default embedding model (<span class="mono">all-MiniLM-L6-v2</span>, around 90 MB) downloads on first use rather than at install time.</p>
+          <p><span class="mono">setup.sh</span> uses your default <span class="mono">python3</span> to create a local <span class="mono">.venv</span>, then installs FastAPI, uvicorn, sentence-transformers, scikit-learn, umap-learn, and pyzotero. The default embedding model (<span class="mono">all-MiniLM-L6-v2</span>, around 90 MB) downloads on first use rather than at install time.</p>
         </li>
       </ol>
     </div>
@@ -88,16 +85,15 @@ cd theoryscope</pre>
 
   <section>
     <div class="wrap">
-      <p class="num">03 · Run</p>
-      <h2>Two terminals.</h2>
+      <h2>Run: two terminals</h2>
       <p class="lead-in">Keep both running while you use Theoryscope. The frontend proxies every <span class="mono">/api/backend/*</span> request to the backend on <span class="mono">localhost:8000</span>, so the order they come up in does not matter.</p>
 
-      <h3>Terminal 1 — backend</h3>
+      <h3>Terminal 1: backend</h3>
 <pre>cd backend
 source .venv/bin/activate
 uvicorn main:app --reload --port 8000</pre>
 
-      <h3>Terminal 2 — frontend</h3>
+      <h3>Terminal 2: frontend</h3>
 <pre>npm run dev</pre>
 
       <p class="prose" style="margin-top:14px">Open <a href="http://localhost:3000">http://localhost:3000</a>.</p>
@@ -110,23 +106,21 @@ uvicorn main:app --reload --port 8000</pre>
 
   <section>
     <div class="wrap">
-      <p class="num">04 · First run</p>
-      <h2>The Phase 0 demo.</h2>
-      <p class="prose">Click <b>Load Phase 0 Corpus</b>. Theoryscope embeds the twenty-document philosophy-of-technology corpus built into the backend (no Zotero needed) and renders the Corpus Map. The first run takes roughly thirty seconds while the embedding model downloads; subsequent runs are a couple of seconds.</p>
+      <h2>First run: the Phase 0 demo</h2>
+      <p class="prose">Phase 0 is the corpus selected when the app first opens. Click <b>Load corpus</b>. Theoryscope embeds the twenty-document philosophy-of-technology corpus built into the backend (no Zotero needed) and renders the Corpus Map. The first run downloads the embedding model (around 90 MB). Later runs reuse the model and the cached embeddings.</p>
 
       <figure style="margin-top:16px">
         <div class="placeholder">Screenshot pending · the Corpus Map after loading Phase 0.</div>
       </figure>
 
-      <p class="prose" style="margin-top:18px">The deep-dive panel at the bottom of the Corpus Map shows the full <b>provenance record</b> — corpus hash, document IDs, embedding model, chunking spec, operator, timestamp. Every exported result carries this record.</p>
+      <p class="prose" style="margin-top:18px">The deep-dive panel at the bottom of the Corpus Map shows the full <b>provenance record</b>: corpus hash, document IDs, embedding model, chunking spec, operator, timestamp. Every exported result carries this record.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <p class="num">05 · Your own corpus</p>
-      <h2>Pointing Theoryscope at Zotero.</h2>
-      <p class="prose">Open the Corpus Source panel on the left and choose <b>Zotero</b>. Theoryscope asks for three fields: library ID, library type, API key. The <a href="zotero-api-key.html">Zotero key walkthrough</a> covers each one, with the gotcha that trips every first-time user.</p>
+      <h2>Your own corpus: connecting to Zotero</h2>
+      <p class="prose">In the corpus source bar at the top of the app, click <b>Zotero…</b>. Theoryscope asks for three fields: library ID, library type, API key. The <a href="zotero-api-key.html">Zotero key walkthrough</a> covers each one.</p>
       <p class="prose" style="margin-top:12px">The Critique probes ask you to choose an embedding, generative or translation model. <a href="operations.html#models">Choosing models</a> gives the recommended starting point for each.</p>
 
       <div class="cta" style="margin-top:22px">
@@ -140,7 +134,7 @@ uvicorn main:app --reload --port 8000</pre>
 
 <footer class="site">
   <div class="wrap">
-    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline"><span class="vl-mark" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="6.03,14.50 93.97,14.50 86.03,21.50 13.97,21.50" fill="var(--vl-c1)"/><polygon points="93.97,14.50 50.00,93.17 48.05,82.32 83.99,18.01" fill="var(--vl-c2)"/><polygon points="50.00,93.17 6.03,14.50 16.01,18.01 51.95,82.32" fill="var(--vl-c3)"/></svg></span>Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
+    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline">Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
     <nav style="display:flex; gap:22px; flex-wrap:wrap">
       <a href="index.html">Overview</a>
       <a href="troubleshooting.html">Troubleshooting</a>

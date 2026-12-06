@@ -40,7 +40,7 @@
   <div class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow"><a href="https://vector-lab-tools.github.io/">Vector Lab</a> · a research instrument</p>
+        <p class="hero-line"><a href="https://vector-lab-tools.github.io/">Vector Lab</a> · a research instrument</p>
         <h1>Theory<em>scope</em></h1>
         <p class="lede">A renormalisation-group workbench for corpora of theoretical texts.</p>
         <p class="sub">Theoryscope treats a corpus as a geometry. It embeds each text with an open-weight model, computes the principal eigendirections of the cloud, coarse-grains the field under a visible operator, and reports which structures survive. The gap between what a field says it is about and what its geometry says it is about is readable on screen.</p>
@@ -51,31 +51,26 @@
         </div>
       </div>
       <figure class="hero-fig">
-        <a href="screenshots/corpus-map.png" aria-label="Open the full-resolution Corpus Map screenshot">
-          <div class="placeholder" aria-hidden="false">
-            Screenshot pending — the Corpus Map at Phase 0 (20 documents in philosophy of technology, PCA 3D projection, authors as colour).
+        <div class="placeholder" aria-hidden="false">
+            Screenshot pending: the Corpus Map for the Phase 0 corpus.
           </div>
-        </a>
-        <div class="band" aria-hidden="true"></div>
-        <div class="band-key" aria-hidden="true"><span>PC1 — most variance</span><span>PC-n — least</span></div>
       </figure>
     </div>
   </div>
 
   <section id="about">
     <div class="wrap">
-      <p class="num">01 · About</p>
-      <h2>A corpus is a geometry. The instrument reads its shape.</h2>
+      <h2>About Theoryscope</h2>
       <div class="prose">
         <p>Theoryscope ingests a corpus, embeds each document with an open-weight sentence-transformer, and provides seventeen operations for inspecting the cloud's structure. Three analytical modes sit alongside each other: Inspect reads the field at rest; Flow coarse-grains it and watches what persists; Critique asks whether the finding survives a different embedding, a one-document perturbation, a bootstrap, a translation.</p>
-        <p>Every operation runs locally. Theoryscope does not call OpenAI, Anthropic, Cohere or any other commercial embedding or generative API. The embedding models (MiniLM, MPNet, BGE), the Marian translation models used by the Translated Corpus Probe, and the small generative models used by the Corpus-vs-Model Probe (SmolLM2, GPT-2, Qwen3) download once from HuggingFace and then run offline. The only credential it needs is a Zotero API key, so it can read your library.</p>
-        <p>Every result carries a provenance record: corpus hash, document IDs, embedding model, chunking spec, operator, timestamp. A finding that cannot be cited and re-run is not a finding. Theoryscope is open source under the GPL-3.0-or-later licence and part of the <a href="https://vector-lab-tools.github.io"><span class="vl-mark" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="6.03,14.50 93.97,14.50 86.03,21.50 13.97,21.50" fill="var(--vl-c1)"/><polygon points="93.97,14.50 50.00,93.17 48.05,82.32 83.99,18.01" fill="var(--vl-c2)"/><polygon points="50.00,93.17 6.03,14.50 16.01,18.01 51.95,82.32" fill="var(--vl-c3)"/></svg></span>Vector Lab</a>.</p>
+        <p>Every operation runs locally. Theoryscope does not call OpenAI, Anthropic, Cohere or any other commercial embedding or generative API. The embedding models (MiniLM, MPNet, BGE), the Marian translation models used by the Translated Corpus Probe, and the small generative models used by the Corpus-vs-Model Probe (SmolLM2, GPT-2, Qwen3) download from HuggingFace on first use and run on your machine. The only credential it uses is a Zotero API key, to read your library.</p>
+        <p>Every result carries a provenance record: corpus hash, document IDs, embedding model, chunking spec, operator, timestamp. Theoryscope is open source under the GPL-3.0-or-later licence and part of the <a href="https://vector-lab-tools.github.io">Vector Lab</a>.</p>
       </div>
 
       <table class="spec" style="margin-top:28px">
         <tr><th>Object</th><td>A corpus of theoretical texts (a Zotero collection, or a curated list).</td></tr>
         <tr><th>Method</th><td>Open-weight sentence embeddings, PCA eigendecomposition, coarse-graining operators.</td></tr>
-        <tr><th>What you need</th><td>A Zotero account and API key. Node.js 18+. Python 3.11+. Roughly 2 GB of free disk.</td></tr>
+        <tr><th>What you need</th><td>Node.js 20.9+ and Python 3.11+. A Zotero account and API key if you want to use your own corpus.</td></tr>
         <tr><th>What you do not need</th><td>Any commercial API key. All models run on your machine.</td></tr>
         <tr><th>Licence</th><td>GPL-3.0-or-later.</td></tr>
       </table>
@@ -84,15 +79,13 @@
 
   <section id="tour">
     <div class="wrap">
-      <p class="num">02 · The three modes</p>
-      <h2>Inspect. Flow. Critique.</h2>
+      <h2>Three modes: Inspect, Flow, Critique</h2>
       <p class="lead-in">A short tour. The <a href="operations.html">Operations guide</a> walks each in turn with worked examples.</p>
 
       <div class="mode">
         <div class="mode-copy">
-          <span class="tag">Inspect</span>
-          <h3>What does the field look like?</h3>
-          <p>The Corpus Map renders every document as a point in a 3D PCA projection. Each principal component is annotated with the documents that load most positively and most negatively on it. Those paired lists are the axis. Enter the opposition the field says it is structured by, and Theoryscope reports which computed PC is most aligned with it. Debated axes and computed axes rarely match.</p>
+          <h3>Inspect: what does the field look like?</h3>
+          <p>The Corpus Map renders every document as a point in a 3D PCA projection. Eigendirections annotates each principal component with the documents that load most positively and most negatively on it. Those paired lists are the axis. In Debated vs Computed, enter the opposition the field says it is structured by, and Theoryscope reports which computed PC is most aligned with it. Debated axes and computed axes rarely match.</p>
         </div>
         <figure>
           <div class="placeholder">Inspect · Corpus Map with Eigendirections panel</div>
@@ -101,8 +94,7 @@
 
       <div class="mode flip">
         <div class="mode-copy">
-          <span class="tag">Flow</span>
-          <h3>What survives abstraction?</h3>
+          <h3>Flow: what survives abstraction?</h3>
           <p>Theoryscope coarse-grains the cloud under a visible operator (progressive k-means, with semantic and citation-graph operators planned) and animates the trajectory. The Fixed Point Finder reports the basins the flow terminates in. The Universality Class Finder ranks classes by ascending surface cosine, so classes whose members looked different on the surface but converged on the same basin surface at the top.</p>
         </div>
         <figure>
@@ -112,9 +104,8 @@
 
       <div class="mode">
         <div class="mode-copy">
-          <span class="tag">Critique</span>
-          <h3>Would this result survive a different embedding?</h3>
-          <p>The Embedding Dependence Probe re-embeds the corpus under a second open-weight model and reports per-component agreement. The Perturbation Test adds one out-of-field text, recomputes, reports per-component rotation. The Forgetting Curve bootstraps: twenty iterations, each dropping twenty per cent at random, and reports mean, variance and interquartile range. A finding that holds under all three is a finding you can cite.</p>
+          <h3>Critique: would this result survive a different embedding?</h3>
+          <p>The Embedding Dependence Probe re-embeds the corpus under a second open-weight model and reports per-component agreement. The Perturbation Test adds one out-of-field text, recomputes, reports per-component rotation. The Forgetting Curve bootstraps: twenty iterations, each dropping twenty per cent at random, by default, and reports the mean, standard deviation, minimum and interquartile range for each component.</p>
         </div>
         <figure>
           <div class="placeholder">Critique · Embedding Dependence Probe</div>
@@ -125,8 +116,7 @@
 
   <section id="quickstart">
     <div class="wrap">
-      <p class="num">03 · Quick start</p>
-      <h2>Three commands, two terminals, one demo corpus.</h2>
+      <h2>Quick start</h2>
       <p class="lead-in">The Phase 0 corpus (twenty documents in philosophy of technology) is built into the backend, so you can run Theoryscope end to end without a Zotero key.</p>
       <pre>git clone https://github.com/vector-lab-tools/theoryscope.git
 cd theoryscope
@@ -140,7 +130,7 @@ uvicorn main:app --reload --port 8000
 
 # terminal 2
 npm run dev</pre>
-      <p class="prose" style="margin-top:14px">Open <a href="http://localhost:3000">http://localhost:3000</a> and click <b>Load Phase 0 Corpus</b>. For your own corpus, follow the <a href="zotero-api-key.html">Zotero API key walkthrough</a>.</p>
+      <p class="prose" style="margin-top:14px">Open <a href="http://localhost:3000">http://localhost:3000</a> and click <b>Load corpus</b> (Phase 0 is selected by default). For your own corpus, follow the <a href="zotero-api-key.html">Zotero API key walkthrough</a>.</p>
     </div>
   </section>
 
@@ -148,7 +138,7 @@ npm run dev</pre>
 
 <footer class="site">
   <div class="wrap">
-    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline"><span class="vl-mark" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="6.03,14.50 93.97,14.50 86.03,21.50 13.97,21.50" fill="var(--vl-c1)"/><polygon points="93.97,14.50 50.00,93.17 48.05,82.32 83.99,18.01" fill="var(--vl-c2)"/><polygon points="50.00,93.17 6.03,14.50 16.01,18.01 51.95,82.32" fill="var(--vl-c3)"/></svg></span>Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
+    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline">Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
     <nav style="display:flex; gap:22px; flex-wrap:wrap">
       <a href="getting-started.html">Setup</a>
       <a href="zotero-api-key.html">Zotero key</a>

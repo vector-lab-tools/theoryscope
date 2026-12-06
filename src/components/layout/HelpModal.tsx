@@ -214,8 +214,8 @@ function StartPane() {
       </Prose>
       <Prose>
         <strong>No other keys.</strong> Every model is open-weight and runs on
-        your machine. Each downloads once from Hugging Face on first use, with
-        no token, and then runs offline.
+        your machine. Each downloads from Hugging Face on first use, with
+        no token.
       </Prose>
       <Prose>
         Every operation writes a provenance record (corpus hash, embedding
@@ -377,8 +377,7 @@ function ModelsPane() {
         </h4>
         <Items>
           <li>
-            <strong>SmolLM2 135M</strong> first: the fastest run, fits on an
-            8 GB machine.
+            <strong>SmolLM2 135M</strong> first: the fastest run.
           </li>
           <li>
             <strong>GPT-2 124M</strong> for a 2019 model with a documented
@@ -386,8 +385,7 @@ function ModelsPane() {
           </li>
           <li>
             <strong>SmolLM2 360M</strong> to see whether a result depends on
-            scale; <strong>Qwen3 0.6B</strong> for a 2025 model. Both need
-            16 GB.
+            scale; <strong>Qwen3 0.6B</strong> for a 2025 model.
           </li>
         </Items>
       </div>
@@ -452,15 +450,15 @@ function TipsPane() {
           are asked whether to keep them first.
         </li>
         <li>
-          The first run of any model is slow while it downloads; later runs are
-          offline and cached.
+          The first run of any model is slow while it downloads; later runs use
+          the local copy.
         </li>
         <li>
-          PCA on fewer than about twenty documents is unstable. Run the
-          Forgetting Curve before reading much into a small corpus.
+          Components are less stable on a small corpus. The Forgetting Curve
+          measures how much.
         </li>
         <li>
-          Export from the deep-dive panel of any operation to get the result
+          Export JSON, beside each operation&apos;s title, downloads the result
           with its provenance record.
         </li>
         <li>

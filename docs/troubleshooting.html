@@ -39,25 +39,23 @@
 
   <div class="pagehead">
     <div class="wrap">
-      <p class="eyebrow">Troubleshooting</p>
-      <h1>What usually goes wrong.</h1>
+      <h1>Troubleshooting</h1>
       <p class="lede">The common errors, grouped by phase. If none of these match, see <a href="#issues">reporting a problem</a> below.</p>
     </div>
   </div>
 
   <section id="setup">
     <div class="wrap">
-      <p class="num">01 · Setup</p>
-      <h2>Install and run.</h2>
+      <h2>Setup: install and run</h2>
 
       <div class="trouble">
-        <h3><span class="mono">./setup.sh</span> fails on sentence-transformers.</h3>
-        <p>Python is older than 3.11. Check with <span class="mono">python3 --version</span>. On macOS, <span class="mono">brew install python@3.11</span>, then run <span class="mono">python3.11 ./setup.sh</span>.</p>
+        <h3><span class="mono">./setup.sh</span> fails while installing packages.</h3>
+        <p><span class="mono">setup.sh</span> uses whichever Python <span class="mono">python3</span> points to. Check it with <span class="mono">python3 --version</span>. If it is older than 3.11, install a newer one (on macOS, <span class="mono">brew install python@3.11</span>), then in <span class="mono">backend/</span> delete any existing <span class="mono">.venv</span>, run <span class="mono">python3.11 -m venv .venv</span>, and run <span class="mono">./setup.sh</span> again. It reuses the environment you made.</p>
       </div>
 
       <div class="trouble">
-        <h3><span class="mono">npm install</span> fails on three or plotly.</h3>
-        <p>Node is older than 18. Check with <span class="mono">node --version</span>. Upgrade, or <span class="mono">nvm install 20</span>.</p>
+        <h3><span class="mono">npm install</span> or <span class="mono">npm run dev</span> reports an unsupported Node version.</h3>
+        <p>Theoryscope uses Next.js 16, which needs Node 20.9 or newer. Check with <span class="mono">node --version</span>, then upgrade or run <span class="mono">nvm install 20</span>.</p>
       </div>
 
       <div class="trouble">
@@ -69,39 +67,47 @@
 
   <section id="zotero">
     <div class="wrap">
-      <p class="num">02 · Zotero</p>
-      <h2>Credentials and connection.</h2>
+      <h2>Zotero: credentials and connection</h2>
 
       <div class="trouble">
-        <h3>Theoryscope connects but comes back with zero items.</h3>
-        <p>The key does not have library access. Go to <a href="https://www.zotero.org/settings/keys">zotero.org/settings/keys</a>, click <b>Edit</b> on the key, tick <b>Allow library access</b> and save. For a group library the group itself needs read permission on the key. Full walkthrough: <a href="zotero-api-key.html">the Zotero API key page</a>.</p>
+        <h3>Theoryscope reports a 403 or “Forbidden” error.</h3>
+        <p>The key is wrong or cannot read that library. At <a href="https://www.zotero.org/settings/keys">zotero.org/settings/keys</a>, check that the key has <b>Allow library access</b> for a personal library, or read permission for the group. The <a href="zotero-api-key.html">Zotero API key page</a> covers each setting.</p>
       </div>
 
       <div class="trouble">
-        <h3>"Invalid library" or a 404 response.</h3>
+        <h3>“Returned no ingestible items”, or no collections are listed.</h3>
+        <p>Theoryscope loads a Zotero collection, so the items have to be in one. Items also need a title; attachments and notes are skipped.</p>
+      </div>
+
+      <div class="trouble">
+        <h3>"Not found" or a 404 response.</h3>
         <p>The library ID is wrong, or the library type does not match. The library ID is a plain integer, not your username. For a group library the ID is the group's number in the URL at <span class="mono">zotero.org/groups/&lt;number&gt;/&lt;name&gt;</span>, and the library type must be <span class="mono">group</span>.</p>
       </div>
 
       <div class="trouble">
-        <h3>I see items on zotero.org but Theoryscope only loads a handful.</h3>
-        <p>Theoryscope paginates through the Zotero API in blocks of 100. If a request fails mid-stream the panel shows a partial corpus. Click <b>Reconnect</b> to re-fetch.</p>
+        <h3>Only part of a large collection loads.</h3>
+        <p>Theoryscope currently makes one request per collection, and Zotero returns at most 100 entries per request. Attachments and notes count towards the 100, so a collection can come back with far fewer documents. Items in subcollections are not included. Until this is fixed, split a large corpus into smaller collections.</p>
       </div>
 
       <div class="trouble">
-        <h3>I pasted the key but Theoryscope keeps asking for it.</h3>
-        <p>Credentials live in <span class="mono">localStorage</span> for <span class="mono">localhost:3000</span>. Clearing site data for that origin resets them. The key is never written to the backend cache or logs.</p>
+        <h3>I edited an abstract in Zotero and the results did not change.</h3>
+        <p>Embeddings are cached by document ID, so an edited abstract is not picked up. Delete the <span class="mono">backend/.theoryscope-cache</span> folder and load the corpus again.</p>
+      </div>
+
+      <div class="trouble">
+        <h3>Theoryscope has forgotten my key.</h3>
+        <p>Credentials are kept in the browser's local storage for <span class="mono">localhost:3000</span>. Clearing that site's data, or using another browser or port, means entering them again.</p>
       </div>
     </div>
   </section>
 
   <section id="models">
     <div class="wrap">
-      <p class="num">03 · Embedding and models</p>
-      <h2>Model downloads and memory.</h2>
+      <h2>Models: downloads and memory</h2>
 
       <div class="trouble">
         <h3>First run is slow.</h3>
-        <p>The default embedding model (<span class="mono">all-MiniLM-L6-v2</span>, around 90 MB) downloads on first use. Subsequent runs are offline. The Embedding Dependence Probe downloads <span class="mono">all-mpnet-base-v2</span> (around 420 MB) and <span class="mono">BAAI/bge-small-en-v1.5</span> (around 130 MB) when first selected. The Translated Corpus Probe downloads a Marian model from Helsinki-NLP (around 300 MB) for each target language (French, German, Spanish, Chinese). The Corpus-vs-Model Probe downloads a small generative model (SmolLM2 135M at around 300 MB, GPT-2 124M at around 550 MB, SmolLM2 360M at around 750 MB, Qwen3 0.6B at around 1.2 GB).</p>
+        <p>The default embedding model (<span class="mono">all-MiniLM-L6-v2</span>, around 90 MB) downloads on first use. Later runs use the local copy. The Embedding Dependence Probe downloads <span class="mono">all-mpnet-base-v2</span> (around 420 MB) and <span class="mono">BAAI/bge-small-en-v1.5</span> (around 130 MB) when first selected. The Translated Corpus Probe downloads a Marian model from Helsinki-NLP (around 300 MB) for each target language (French, German, Spanish, Chinese). The Corpus-vs-Model Probe downloads a small generative model (SmolLM2 135M at around 300 MB, GPT-2 124M at around 550 MB, SmolLM2 360M at around 750 MB, Qwen3 0.6B at around 1.5 GB).</p>
       </div>
 
       <div class="trouble">
@@ -110,44 +116,39 @@
       </div>
 
       <div class="trouble">
-        <h3>Out of memory on a large corpus.</h3>
-        <p>Embedding runs in batches but the final matrix is held in memory. A corpus of 5,000 abstracts under MiniLM (384-dim) is around 15 MB. The Corpus-vs-Model Probe is the heaviest operation; the smaller models (SmolLM2 135M, GPT-2) fit comfortably on 8 GB RAM machines; SmolLM2 360M and Qwen3 0.6B want 16 GB.</p>
+        <h3>The Corpus-vs-Model Probe runs out of memory or refuses the corpus.</h3>
+        <p>Choose SmolLM2 135M, the smallest of the four models. The probe accepts between 4 and 2,000 documents.</p>
       </div>
     </div>
   </section>
 
   <section id="operations">
     <div class="wrap">
-      <p class="num">04 · Operations</p>
-      <h2>Visualisation and exports.</h2>
+      <h2>Operations: small corpora and exports</h2>
+
 
       <div class="trouble">
-        <h3>Corpus Map renders but points stack at the origin.</h3>
-        <p>The embedding call failed and returned zero vectors. Check the backend terminal: usually a Zotero fetch failure (empty titles and abstracts), or the embedding model failed to download. The provenance panel will show the corpus hash as <span class="mono">all-zeros</span>, which is the giveaway.</p>
+        <h3>Eigendirections change a lot on a small corpus.</h3>
+        <p>With few documents, each one has a large effect on the components. The Forgetting Curve measures this: it reports how closely each component matches the baseline when part of the corpus is removed.</p>
       </div>
 
       <div class="trouble">
-        <h3>Eigendirections look like garbage on a small corpus.</h3>
-        <p>PCA on fewer than around twenty documents is unstable. Run the Forgetting Curve: if the standard deviation on PC1 is above 0.3 the eigenbasis is noise. Add documents, or use a larger embedding model.</p>
+        <h3>The Export button is greyed out.</h3>
+        <p>It becomes available once the operation has run.</p>
       </div>
 
-      <div class="trouble">
-        <h3>Export button downloads an empty file.</h3>
-        <p>The operation has not completed. Wait for the status indicator in the deep-dive panel to clear before exporting.</p>
-      </div>
     </div>
   </section>
 
   <section id="issues">
     <div class="wrap">
-      <p class="num">05 · Still stuck</p>
-      <h2>Open an issue.</h2>
+      <h2>Reporting a problem</h2>
       <p class="prose">If it is not on this page, <a href="https://github.com/vector-lab-tools/theoryscope/issues">open an issue on the Theoryscope repository</a> to report the problem. If you have a fix, a <a href="https://github.com/vector-lab-tools/theoryscope/pulls">pull request</a> is welcome.</p>
       <p class="prose" style="margin-top:12px">An issue is easiest to act on if it includes:</p>
       <ul class="prose">
         <li>The backend terminal output around the error.</li>
         <li>The browser console (<kbd>Cmd/Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>I</kbd> → Console tab).</li>
-        <li>The provenance JSON for the operation that failed, from its Export button.</li>
+        <li>The operation you ran, its settings, and the size of the corpus.</li>
       </ul>
       <p class="prose" style="margin-top:12px"><b>Do not paste your Zotero API key into an issue.</b> If a redacted log is needed, replace the key with <span class="mono">&lt;redacted&gt;</span> before attaching it.</p>
 
@@ -163,11 +164,11 @@
 
 <footer class="site">
   <div class="wrap">
-    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline"><span class="vl-mark" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="6.03,14.50 93.97,14.50 86.03,21.50 13.97,21.50" fill="var(--vl-c1)"/><polygon points="93.97,14.50 50.00,93.17 48.05,82.32 83.99,18.01" fill="var(--vl-c2)"/><polygon points="50.00,93.17 6.03,14.50 16.01,18.01 51.95,82.32" fill="var(--vl-c3)"/></svg></span>Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
+    <span class="foot-note">Theoryscope · part of the <a href="https://vector-lab-tools.github.io" style="display:inline">Vector Lab</a> · GPL-3.0-or-later · <a href="https://doi.org/10.5281/zenodo.23715027">DOI&nbsp;10.5281/zenodo.23715027</a></span>
     <nav style="display:flex; gap:22px; flex-wrap:wrap">
       <a href="index.html">Overview</a>
       <a href="https://github.com/vector-lab-tools/theoryscope">GitHub</a>
-      <a href="https://vector-lab-tools.github.io"><span class="vl-mark" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="6.03,14.50 93.97,14.50 86.03,21.50 13.97,21.50" fill="var(--vl-c1)"/><polygon points="93.97,14.50 50.00,93.17 48.05,82.32 83.99,18.01" fill="var(--vl-c2)"/><polygon points="50.00,93.17 6.03,14.50 16.01,18.01 51.95,82.32" fill="var(--vl-c3)"/></svg></span>Vector Lab</a>
+      <a href="https://vector-lab-tools.github.io">Vector Lab</a>
     </nav>
     <p class="foot-note foot-fund">Built at Copenhagen Business School, Denmark, during an Otto M&oslash;nsted Visiting Professorship in 2026. The support of the Otto M&oslash;nsted Fond (grant 25-12-1849) is gratefully acknowledged.</p>
   </div>
