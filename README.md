@@ -346,7 +346,7 @@ The full licence text is in [LICENSE](LICENSE).
 Releases from v0.8.2 onwards are archived on Zenodo. The concept DOI below always resolves to the most recent version; the badge above tracks the latest release.
 
 - **Concept DOI (all versions):** [10.5281/zenodo.23715027](https://doi.org/10.5281/zenodo.23715027)
-- **Version 0.8.4:** [10.5281/zenodo.24161459](https://doi.org/10.5281/zenodo.24161459)
+- **This version (v0.8.5):** [10.5281/zenodo.24927294](https://doi.org/10.5281/zenodo.24927294)
 
 Suggested citation:
 
