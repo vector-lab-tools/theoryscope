@@ -158,7 +158,7 @@
   <section id="exports">
     <div class="wrap">
       <h2>Exports and provenance</h2>
-      <p class="prose">Every live operation has an <b>Export JSON</b> button beside its title, available once the operation has run. The exported JSON carries the provenance record in full: corpus source, document IDs, embedding model and dimension, chunking spec, operator and its parameters, timestamp and SHA-256 corpus hash. The hash covers the document IDs and the chunking settings, not the text of the documents.</p>
+      <p class="prose">Every live operation has an <b>Export JSON</b> button beside its title, available once the operation has run. The exported JSON carries the provenance record in full: corpus source, document IDs, embedding model and dimension, chunking spec, operator and its parameters, timestamp and two SHA-256 hashes. <span class="mono">corpus_hash</span> covers the document IDs and the chunking settings. <span class="mono">content_hash</span>, added in v0.8.5, covers each document's text, title, author, year and tags, so it changes when an item is edited.</p>
       <figure style="margin-top:16px">
         <div class="placeholder">A provenance record viewed in a text editor.</div>
       </figure>

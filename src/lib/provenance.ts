@@ -37,4 +37,5 @@ export type ProvenanceRecord = {
   stability_score: number | null;
   notes: string;
   corpus_hash: string;
+  content_hash: string;
 };

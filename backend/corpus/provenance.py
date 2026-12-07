@@ -52,6 +52,8 @@ class ProvenanceRecord:
     chunking: ChunkingSpec
     operation: str = ""
     operator: OperatorSpec = field(default_factory=OperatorSpec)
+    # SHA-256 over document contents; corpus_hash covers only IDs and chunking.
+    content_hash: str = ""
     stability_score: Optional[float] = None
     notes: str = ""
 

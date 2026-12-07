@@ -21,7 +21,7 @@
 
 **Author:** David M. Berry
 **Institution:** University of Sussex
-**Version:** 0.8.4
+**Version:** 0.8.5
 **Date:** 17 April 2026
 **Licence:** GPL-3.0-or-later
 
@@ -91,7 +91,7 @@ The opening workspace. Load a corpus, watch it appear as geometry, read its prin
 - **Concept locator.** ✅ Enter a short text or concept. The tool embeds it in the same space, returns the nearest documents and authors, and reports the principal component most aligned with the query, with per-component alignment bars.
 - **Author constellations.** ✅ Aggregate each author's documents to a centroid with intra-author spread. Overlaid on the same PCA basis as the Corpus Map. Click an author card or a constellation on the map to focus; an author-pair cosine matrix sits in the deep dive.
 - **Debated vs computed.** ✅ Name an opposition the field is said to be structured by (with a short text per pole). The tool embeds the poles, constructs a direction vector, and reports the principal component most aligned with it, with a dominance score combining alignment and variance.
-- **Provenance record.** ✅ Every operation view has a deep-dive panel exposing the full provenance JSON: corpus source, document IDs, embedding model and dimension, chunking spec, ingestion timestamp, and SHA-256 corpus hash. The `ExportButton` downloads the full operation result with its provenance as a timestamped JSON file.
+- **Provenance record.** ✅ Every operation view has a deep-dive panel exposing the full provenance JSON: corpus source, document IDs, embedding model and dimension, chunking spec, ingestion timestamp, a SHA-256 corpus hash (document IDs and chunking), and a SHA-256 content hash (document text and metadata). The `ExportButton` downloads the full operation result with its provenance as a timestamped JSON file.
 
 ## Flow Modes
 
@@ -346,8 +346,8 @@ The full licence text is in [LICENSE](LICENSE).
 Releases from v0.8.2 onwards are archived on Zenodo. The concept DOI below always resolves to the most recent version; the badge above tracks the latest release.
 
 - **Concept DOI (all versions):** [10.5281/zenodo.23715027](https://doi.org/10.5281/zenodo.23715027)
-- **This version (v0.8.4):** [10.5281/zenodo.24161459](https://doi.org/10.5281/zenodo.24161459)
+- **Version 0.8.4:** [10.5281/zenodo.24161459](https://doi.org/10.5281/zenodo.24161459)
 
 Suggested citation:
 
-> Berry, D. M. (2026). *Theoryscope: a renormalisation-group workbench for corpora of theoretical texts* (version 0.8.4) [Software]. Zenodo. https://doi.org/10.5281/zenodo.23715027
+> Berry, D. M. (2026). *Theoryscope: a renormalisation-group workbench for corpora of theoretical texts* (version 0.8.5) [Software]. Zenodo. https://doi.org/10.5281/zenodo.23715027

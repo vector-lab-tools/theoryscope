@@ -29,7 +29,6 @@ from HuggingFace. Results are cached on disk per (corpus_hash, model_id).
 
 from __future__ import annotations
 
-import hashlib
 import logging
 from dataclasses import asdict
 from typing import Any, Dict, List
@@ -37,6 +36,7 @@ from typing import Any, Dict, List
 import numpy as np
 from sklearn.decomposition import PCA
 
+from corpus.cache import documents_hash
 from corpus.model_embeddings import load as load_model_embs, save as save_model_embs
 from corpus.pipeline import CorpusSpec, build_provenance, ingest_and_embed
 from geometry.eigen_align import align_via_doc_projection
@@ -142,12 +142,6 @@ def _model_embed_documents(
     return np.stack(embeddings).astype(np.float32)
 
 
-def _corpus_hash(bundle) -> str:
-    ids = sorted(d.id for d in bundle.documents)
-    blob = "|".join(ids).encode("utf-8")
-    return hashlib.sha256(blob).hexdigest()[:24]
-
-
 def _format_loadings(
     documents, coords: np.ndarray, n_loadings: int
 ) -> List[List[Dict[str, Any]]]:
@@ -207,7 +201,7 @@ def compute_corpus_vs_model(
         )
     n_components = max(2, min(int(n_components), min(n_docs, 20)))
 
-    corpus_hash = _corpus_hash(bundle)
+    corpus_hash = documents_hash(bundle.documents)
     cached = load_model_embs(corpus_hash, model_info["model_id"])
     if cached is None:
         logger.info(

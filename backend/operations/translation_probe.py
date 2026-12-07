@@ -28,6 +28,7 @@ from typing import Any, Dict, List
 import numpy as np
 from sklearn.decomposition import PCA
 
+from corpus.cache import documents_hash
 from corpus.embed import embed_texts
 from corpus.pipeline import CorpusSpec, build_provenance, ingest_and_embed
 from corpus.translations import load_translations, save_translations
@@ -132,7 +133,7 @@ def compute_translation_probe(
     n_components = max(2, min(int(n_components), min(n_docs, 20)))
 
     # Corpus hash drives the translation cache key.
-    corpus_hash = hashlib_hex(bundle)
+    corpus_hash = documents_hash(bundle.documents)
 
     cached = load_translations(
         corpus_hash=corpus_hash,
@@ -228,12 +229,3 @@ def compute_translation_probe(
         "samples": samples,
         "provenance": provenance.to_dict(),
     }
-
-
-def hashlib_hex(bundle) -> str:
-    """Stable hash over the bundle's document IDs for cache keying."""
-    import hashlib
-
-    ids = sorted(d.id for d in bundle.documents)
-    blob = "|".join(ids).encode("utf-8")
-    return hashlib.sha256(blob).hexdigest()[:24]

@@ -3,8 +3,8 @@ On-disk cache for embedded corpora.
 
 Embedding is expensive; re-embedding hundreds of documents on every
 operation is infeasible. An ingested corpus (documents + embeddings)
-is therefore keyed by a deterministic hash of (document IDs + chunking)
-and written to `.theoryscope-cache/corpora/{corpus_hash}.npz` + `.json`.
+is therefore keyed by a deterministic hash of (document contents +
+chunking + embedding model) and written to `.theoryscope-cache/corpora/{corpus_hash}.npz` + `.json`.
 
 The cache is scoped per repository root. It is not committed (see the
 root .gitignore).
@@ -35,14 +35,21 @@ def ensure_cache_dirs() -> None:
     TRANSLATIONS_DIR.mkdir(parents=True, exist_ok=True)
 
 
+def documents_hash(documents: list[Document]) -> str:
+    """Stable hash over document contents, so an edited document is a cache miss."""
+    payload = sorted((asdict(d) for d in documents), key=lambda d: d["id"])
+    blob = json.dumps(payload, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(blob).hexdigest()
+
+
 def corpus_cache_key(
-    document_ids: list[str],
+    documents: list[Document],
     chunking: ChunkingSpec,
     embedding_model_id: str,
 ) -> str:
     """Stable hash over the corpus definition + embedding model."""
     payload = {
-        "document_ids": sorted(document_ids),
+        "documents": documents_hash(documents),
         "chunking": asdict(chunking),
         "embedding_model_id": embedding_model_id,
     }

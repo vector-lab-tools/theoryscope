@@ -23,6 +23,9 @@ from .loader import Document
 
 ZoteroLibraryType = str  # "user" | "group"
 
+# The Zotero API returns at most 100 entries per request.
+PAGE_SIZE = 100
+
 
 @dataclass
 class ZoteroCollection:
@@ -56,7 +59,7 @@ def list_collections(
 ) -> List[ZoteroCollection]:
     """Return every collection in the library, flat (not nested)."""
     zot = _make_client(library_id, library_type, api_key)
-    raw = zot.collections()
+    raw = zot.everything(zot.collections(limit=PAGE_SIZE))
     collections: List[ZoteroCollection] = []
     for c in raw:
         data = c.get("data", {})
@@ -138,14 +141,18 @@ def fetch_collection(
     library_type: ZoteroLibraryType,
     api_key: str,
     collection_key: str,
-    limit: int = 500,
 ) -> List[Document]:
     """Pull every substantive item (paper, book, chapter) in a collection."""
     zot = _make_client(library_id, library_type, api_key)
-    raw_items = zot.collection_items(collection_key, limit=limit)
+    raw_items = zot.everything(
+        zot.collection_items_top(collection_key, limit=PAGE_SIZE)
+    )
     documents: List[Document] = []
     for item in raw_items:
         doc = _item_to_document(item)
         if doc is not None:
             documents.append(doc)
+    # Zotero's default order follows the modification date, so editing an item
+    # would reorder the corpus and the cached matrices that depend on row order.
+    documents.sort(key=lambda d: d.id)
     return documents

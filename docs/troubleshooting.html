@@ -85,13 +85,8 @@
       </div>
 
       <div class="trouble">
-        <h3>Only part of a large collection loads.</h3>
-        <p>Theoryscope currently makes one request per collection, and Zotero returns at most 100 entries per request. Attachments and notes count towards the 100, so a collection can come back with far fewer documents. Items in subcollections are not included. Until this is fixed, split a large corpus into smaller collections.</p>
-      </div>
-
-      <div class="trouble">
-        <h3>I edited an abstract in Zotero and the results did not change.</h3>
-        <p>Embeddings are cached by document ID, so an edited abstract is not picked up. Delete the <span class="mono">backend/.theoryscope-cache</span> folder and load the corpus again.</p>
+        <h3>Some items in a collection are missing.</h3>
+        <p>Items in subcollections are not included, so add them to the collection itself. Items without a title, attachments and notes are skipped. The status bar at the bottom of the app shows how many documents were loaded.</p>
       </div>
 
       <div class="trouble">

@@ -3,8 +3,8 @@ On-disk translation cache.
 
 Translations are expensive (each call loads a Marian model, runs
 inference, and produces a new text). We cache per-document
-translations keyed by (doc_id, target_lang, model_id) so repeated
-calls against the same document are free.
+translations keyed by (corpus contents, target_lang, model_id) so
+repeated calls against the same corpus are free.
 
 Cached files live under .theoryscope-cache/translations/ alongside
 the corpus cache. One JSON file per (corpus_hash, target_lang).

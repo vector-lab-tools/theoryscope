@@ -9,7 +9,7 @@ The pipeline supports two corpus kinds in Phase 1.5:
   - zotero: a Zotero collection pulled via pyzotero; requires credentials
             supplied per-request (never persisted server-side)
 
-An embedded corpus is cached on disk keyed by document IDs + chunking +
+An embedded corpus is cached on disk keyed by document contents + chunking +
 embedding model, so repeated requests against the same corpus skip the
 embedding step.
 """
@@ -21,7 +21,12 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 
-from .cache import corpus_cache_key, load as cache_load, save as cache_save
+from .cache import (
+    corpus_cache_key,
+    documents_hash,
+    load as cache_load,
+    save as cache_save,
+)
 from .embed import DEFAULT_MODEL_ID, default_chunking, embed_documents
 from .loader import Document, get_phase_zero_corpus
 from .provenance import (
@@ -130,20 +135,20 @@ def ingest_and_embed(spec: CorpusSpec | str = PHASE_ZERO_CORPUS_NAME) -> Ingeste
     chunking = default_chunking()
 
     cache_key = corpus_cache_key(
-        document_ids=[d.id for d in docs],
+        documents=docs,
         chunking=chunking,
         embedding_model_id=spec.model_id,
     )
 
     cached = cache_load(cache_key)
     if cached is not None:
-        cached_docs, cached_embeddings, cached_source, cached_embedding, cached_chunking = cached
-        # Preserve the *request's* corpus_source.identifier (it may be the human
-        # label) but accept cached Documents and embeddings as authoritative.
+        cached_docs, cached_embeddings, _, cached_embedding, cached_chunking = cached
+        # Two collections can hold the same documents, so the source comes from
+        # the request and not from whichever collection filled the cache.
         return IngestedCorpus(
             documents=cached_docs,
             embeddings=cached_embeddings,
-            corpus_source=cached_source if cached_source.kind != "hardcoded" else source,
+            corpus_source=source,
             embedding_spec=cached_embedding,
             chunking=cached_chunking,
             cache_key=cache_key,
@@ -187,6 +192,7 @@ def build_provenance(
         chunking=bundle.chunking,
         operation=operation,
         operator=OperatorSpec(name=operator_name, params=operator_params or {}),
+        content_hash=documents_hash(bundle.documents),
     )
 
 
